@@ -1,26 +1,23 @@
-"""Write the winning Wi-Fi password joke to /output/entry.txt."""
+"""Wi-Fi Password Punchline Sprint entry: write the winning joke to the entry file."""
 
-import os
+from pathlib import Path
 
-MAX_CHARS = 140
-WINNING_LINE = "Our Wi-Fi password's under the router: squat-based authentication."
+PUNCHLINE = "Our Wi-Fi password's under the router: squat-based authentication."
+ENTRY_PATH = Path("/output/entry.txt")
+LIMIT = 140
 
 
-def validate_line(text):
-    text = text.strip()
-    if not text:
-        raise ValueError("Line must not be empty.")
-    if len(text) > MAX_CHARS:
-        raise ValueError(f"Line must not exceed {MAX_CHARS} characters.")
+def render() -> str:
+    text = PUNCHLINE.strip()
+    if not text or len(text) > LIMIT:
+        raise ValueError("punchline must be 1..140 characters")
     return text
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as entry_file:
-        entry_file.write(validate_line(WINNING_LINE) + "\n")
+def main() -> None:
+    ENTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_PATH.write_text(render() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     main()
-
